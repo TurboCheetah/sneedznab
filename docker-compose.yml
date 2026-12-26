@@ -19,6 +19,4 @@ services:
       - REDIS_TOKEN=
       - CACHE_TTL=120
       - DEBUG=true
-    ports:
-      - '3000:3000'
     restart: 'unless-stopped'

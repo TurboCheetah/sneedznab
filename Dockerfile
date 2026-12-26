@@ -20,7 +20,8 @@ COPY package.json bun.lockb ./
 
 RUN bun install
 
-COPY . .
+COPY tsconfig.json ./
+COPY src ./src
 
 ENV NODE_ENV production
 
