@@ -110,12 +110,7 @@ export class Nyaa implements IProvider {
       : null
 
     const nyaaData = nyaaIDs
-      ? await Promise.all(
-          nyaaIDs.map(async (nyaaID: number) => {
-            const nyaaData = await this.fetch(`${nyaaID}`)
-            return nyaaData
-          })
-        )
+      ? await Promise.all(nyaaIDs.map((id: number) => this.fetch(String(id))))
       : null
 
     if (!nyaaData) return null
