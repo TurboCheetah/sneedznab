@@ -10,7 +10,10 @@ import { Utils } from '#utils/Utils'
 
 export class AnimeBytes implements IProvider {
   readonly name: string
-  constructor(private passkey: string, private username: string) {
+  constructor(
+    private passkey: string,
+    private username: string
+  ) {
     if (!passkey || !username) {
       throw new Error('No AnimeBytes credentials provided')
     }

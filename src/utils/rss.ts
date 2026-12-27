@@ -31,13 +31,13 @@ export const rssBuilder = (
 				  <item>
 					<title>${escape(release.title)}</title>
 					<description />
-					<guid>${release.link}</guid>
-					<comments>${release.link}</comments>
+					<guid>${escape(release.link)}</guid>
+					<comments>${escape(release.link)}</comments>
 					<pubDate>${new Date(release.timestamp).toUTCString()}</pubDate>
 					<size>${release.size}</size>
-					<link>${release.url}</link>
+					<link>${escape(release.url)}</link>
 					<category>5070</category>
-					<enclosure url="${release.url}" length="${
+					<enclosure url="${escape(release.url)}" length="${
             release.size
           }" type="application/x-nzb" />
 				<newznab:attr name="category" value="5070" />
@@ -58,13 +58,13 @@ export const rssBuilder = (
 				  <item>
 					<title>${escape(release.title)}</title>
 					<description />
-					<guid>${release.link}</guid>
-					<comments>${release.link}</comments>
+					<guid>${escape(release.link)}</guid>
+					<comments>${escape(release.link)}</comments>
 					<pubDate>${new Date(release.timestamp).toUTCString()}</pubDate>
 					<size>${release.size}</size>
-					<link>${release.url}</link>
+					<link>${escape(release.url)}</link>
 					<category>5070</category>
-					<enclosure url="${release.url}" length="${
+					<enclosure url="${escape(release.url)}" length="${
             release.size
           }" type="application/x-bittorrent" />
 					<torznab:attr name="category" value="5070" />

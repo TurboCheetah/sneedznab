@@ -2,8 +2,9 @@
 
 ## Running with Docker
 
+The indexer has no API key. Compose keeps it on the Docker network without publishing a host port. Connect from a container on the same network at `http://sneedznab:3000/api`.
+
 **Keys to collect**
-*note there is no API key for the indexer itself, as this project is intended to run on an internal Docker network, without ports being expoesd to the internet*
 
 - [AnimeBytes](https://animebytes.tv/user.php?action=edit) - for AnimeBytes results // only required if you are using AnimeBytes
 - If you are using Redis as your cache, you can retrieve the `REDIS_URL` and `REDIS_TOKEN` keys from [Upstash](https://console.upstash.com)
