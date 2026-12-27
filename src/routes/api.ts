@@ -51,7 +51,6 @@ export class ApiRoute implements IRoute {
         // TODO: somehow make this work for titles like RE:Zero since it has a colon in it
         const sonarrQuery = query.split(' : ')[0].replace(/ \(\d{4}\)/gi, '')
 
-        // check cache first
         Utils.debugLog('API', 'cache', `api_${query}`)
         const cachedData = await app.cache.get(`api_${sonarrQuery}`)
 
@@ -115,7 +114,6 @@ export class ApiRoute implements IRoute {
             release
           )
 
-          // push each result to either usenetReleases or torrentReleases
           for (const result of results) {
             if (!result) continue
             result.type === 'usenet'
@@ -155,7 +153,6 @@ export class ApiRoute implements IRoute {
           )
         }
 
-        // for each release, add an item to the rss feed
         const rss = rssBuilder(usenetReleases, torrentReleases)
 
         return c.body(rss, 200, {

@@ -1,12 +1,6 @@
 import { ITorrentRelease, IUsenetRelease } from '#interfaces/index'
 
 export const escape = (str: string): string => {
-  // replace ampersands with &amp;
-  // replace < with &lt;
-  // replace > with &gt;
-  // replace " with &quot;
-  // replace ' with &apos;
-
   return str
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
@@ -19,7 +13,6 @@ export const rssBuilder = (
   usenetReleases: IUsenetRelease[],
   torrentReleases: ITorrentRelease[]
 ): string => {
-  // for each release, add an item to the rss feed
   return `<?xml version="1.0" encoding="UTF-8"?>
 		<rss version="1.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:newznab="http://www.newznab.com/DTD/2010/feeds/attributes/" xmlns:torznab="http://torznab.com/schemas/2015/feed">
 		  <channel>

@@ -23,7 +23,6 @@ export class AnimeBytes implements IProvider {
     this.username = username
   }
 
-  // provider specific fetch function to retrieve raw data
   private async fetch(query: string): Promise<IAnimeBytesData> {
     Utils.debugLog(this.name, 'cache', `${this.name}_${query}`)
     const cachedData = await app.cache.get(`${this.name}_${query}`)
@@ -60,7 +59,6 @@ export class AnimeBytes implements IProvider {
     return data as IAnimeBytesData
   }
 
-  // get function to standardize the returned data to make things easier to work with and plug-and-play
   public async get(
     anime: { title: string; alias: string },
     sneedexData: ISneedexRelease
@@ -69,12 +67,10 @@ export class AnimeBytes implements IProvider {
       ? sneedexData.best_links.split(' ')
       : sneedexData.alt_links.split(' ')
 
-    // get all animebytes ursl from best release links
     const animebytesLink = bestReleaseLinks.filter(link =>
       link.includes('animebytes')
     )
 
-    // if there is no AB link, return null because parsing the data is pointless
     if (!animebytesLink.length) return null
 
     // extract the torrent id from the links in animebytesLink array that either comes after the last # or is the value of the torrentid query param
@@ -85,10 +81,8 @@ export class AnimeBytes implements IProvider {
       )
       .map(id => parseInt(id, 10))
 
-    // shrimply fetch the data and then map it to the appropriate values
     let data = await this.fetch(anime.title)
 
-    // if no data was found, return null
     if (data.Results === '0') {
       if (!anime.alias.length) return null
 
@@ -96,7 +90,6 @@ export class AnimeBytes implements IProvider {
       if (data.Results === '0') return null
     }
 
-    // only parse the group where CategoryName === "Anime"
     const animeData = data.Groups.filter(
       group => group.CategoryName === 'Anime'
     )
@@ -125,7 +118,6 @@ export class AnimeBytes implements IProvider {
         prop.toLowerCase().includes('dual audio')
       )
 
-      // format the title to TVDB format
       /*
         Example values for props:
             props[0] = "Blu-ray"
@@ -136,8 +128,6 @@ export class AnimeBytes implements IProvider {
             props[5] = "Softsubs"
         */
       const [medium, container, codec, resolution, audio, subs] = props
-      // get the bitdepth from codec by splitting it and checking if it has either 10-bit or 8-bit
-      // if it has nothing return 8-bit
       const bitDepth =
         codec.split(' ').find(text => text.includes('bit')) || '8-bit'
       return {

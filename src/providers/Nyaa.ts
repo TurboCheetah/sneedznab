@@ -15,7 +15,6 @@ export class Nyaa implements IProvider {
     this.name = 'Nyaa'
   }
 
-  // provider specific fetch function to retrieve raw data
   private async fetch(query: string): Promise<INyaaData> {
     Utils.debugLog(this.name, 'cache', `${this.name}_${query}`)
     const cachedData = await app.cache.get(`${this.name}_${query}`)
@@ -28,7 +27,6 @@ export class Nyaa implements IProvider {
     const scrapeUrl = `https://nyaa.si/view/${query}`
     Utils.debugLog(this.name, 'fetch', query)
     Utils.debugLog(this.name, 'fetch', `Fetching data from ${scrapeUrl}`)
-    // Scrape the HTML for the info
     const html = await fetch(scrapeUrl).then(res => {
       if (!res.ok) throw new Error(res.statusText)
       return res.text()
@@ -104,7 +102,6 @@ export class Nyaa implements IProvider {
       ? sneedexData.best_links.split(' ')
       : sneedexData.alt_links.split(' ')
 
-    // get each Nyaa link and scrape the page
     const nyaaLinks = bestReleaseLinks.filter((url: string) =>
       url.includes('nyaa.si/view/')
     )
@@ -112,7 +109,6 @@ export class Nyaa implements IProvider {
       ? nyaaLinks.map((url: string) => +url.match(/nyaa.si\/view\/(\d+)/)[1])
       : null
 
-    // for each nyaaID, scrape the page and return the data
     const nyaaData = nyaaIDs
       ? await Promise.all(
           nyaaIDs.map(async (nyaaID: number) => {
@@ -122,10 +118,8 @@ export class Nyaa implements IProvider {
         )
       : null
 
-    // if there's no nyaa data, return null
     if (!nyaaData) return null
 
-    // format the data into an array of ITorrentReleases
     const releases: ITorrentRelease[] = nyaaData.map((data: INyaaData) => {
       const size = data.size.split(' ')
       const sizeInBytes =
