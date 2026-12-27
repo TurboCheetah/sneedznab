@@ -17,14 +17,9 @@ export class ProviderRepository implements IProviderRepository {
     sneedQuery: { title: string; alias: string },
     release: ISneedexRelease
   ): Promise<(ITorrentRelease | IUsenetRelease)[]> {
-    const results = (
-      await Promise.all(
-        this.providers.map(
-          async provider => await provider.get(sneedQuery, release)
-        )
-      )
-    ).flat()
-
-    return results
+    const results = await Promise.all(
+      this.providers.map(provider => provider.get(sneedQuery, release))
+    )
+    return results.flat()
   }
 }
