@@ -15,7 +15,6 @@ export class Rutracker implements IProvider {
     this.name = 'ruTracker'
   }
 
-  // provider specific fetch function to retrieve raw data
   private async fetch(query: string): Promise<IRutrackerData> {
     Utils.debugLog(this.name, 'cache', `${this.name}_${query}`)
     const cachedData = await app.cache.get(`${this.name}_${query}`)
@@ -47,12 +46,10 @@ export class Rutracker implements IProvider {
     return data as IRutrackerData
   }
 
-  // get function to standardize the returned data to make things easier to work with and plug-and-play
   public async get(
     anime: { title: string; alias: string },
     sneedexData: ISneedexRelease
   ): Promise<ITorrentRelease[]> {
-    // first check if there even is an rutracker link in sneedexData.best_links and sneedexData.alt_links
     const bestReleaseLinks = sneedexData.best_links.length
       ? sneedexData.best_links.split(' ')
       : sneedexData.alt_links.split(' ')
@@ -62,14 +59,11 @@ export class Rutracker implements IProvider {
     )
     if (!threadLink) return null
 
-    // extract the thread ID from the link
     // https://rutracker.org/forum/viewtopic.php?t=4035529 where 4035529 is the thread ID
     const threadID = threadLink.split('t=')[1]
 
-    // call the ruTracker API
     const data = await this.fetch(threadID)
 
-    // Handle no results
     if (!data || data.result[threadID] === null) return null
 
     return [
